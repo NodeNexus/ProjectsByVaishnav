@@ -1,11 +1,12 @@
 {
   "name": "Vaishnav Balpande",
   "heroHeadline": "Engineering Beyond Code.",
-  "heroSubheadline": "Building the intersection of hardware and intelligence.",
+  "heroSubheadline": "Working On My Own Custom Fallout Watch",
   "githubUsername": "NodeNexus",
   "githubLink": "https://github.com/NodeNexus",
   "linkedin": "https://www.linkedin.com/in/vaishnav-balpande-825715338/",
   "email": "vaishdev.work@gmail.com",
   "resume": "/resume.pdf",
-  "twitter": "https://twitter.com/"
+  "twitter": "https://twitter.com/",
+  "latestTagText": "Deploying embedded machine learning on custom silicon"
 }
