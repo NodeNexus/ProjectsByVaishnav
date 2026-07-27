@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio by Vaishnav Balpande</title>
+<meta name="description" content="My portfolio: embedded systems, robotics and applied AI, with a guide to the sensors and boards behind the projects.">
+<link rel="canonical" href="https://nodenexus.github.io/ProjectsByVaishnav/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio by Vaishnav Balpande">
+<meta property="og:description" content="My portfolio: embedded systems, robotics and applied AI, with a guide to the sensors and boards behind the projects.">
+<meta property="og:url" content="https://nodenexus.github.io/ProjectsByVaishnav/">
+<meta property="og:image" content="https://nodenexus.github.io/ProjectsByVaishnav/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..600&amp;family=Google+Sans+Code:wght@400&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top wrap">
+<a class="me" href="https://projectsbyvaish.onrender.com"><img src="favicon.svg" alt="" width="34" height="34"><span>Vaishnav Balpande</span></a>
+<nav aria-label="Main"><a class="pill" href="../NodeNexus/">All projects</a><a class="pill dark" href="https://github.com/NodeNexus/ProjectsByVaishnav">GitHub</a></nav>
+</header>
+<main id="main">
+<div class="hero wrap"><h1>Portfolio</h1><p class="lead">My portfolio: embedded systems, robotics and applied AI, with a guide to the sensors and boards behind the projects.</p><div class="actions"><a class="pill dark" href="https://projectsbyvaish.onrender.com">Open the live app</a><a class="pill" href="https://github.com/NodeNexus/ProjectsByVaishnav">See the code</a><a class="pill" href="#build">Run it yourself</a></div></div>
+<section class="wrap" aria-label="Pictures"><div class="shots first"><figure><img src="shots/site.jpg" alt="The first screen of the portfolio on a desktop and on a phone: I build intelligent hardware" width="1600" height="960"><figcaption>The first screen, on a desktop and on a phone.</figcaption></figure></div></section>
+<section class="part wrap">
+<div class="side"><h2>What it does</h2></div>
+<div><ul class="lines"><li>Shows six projects with their live numbers from GitHub, and still works when GitHub does not answer.</li><li>Explains 36 sensors and boards: what they do, their pins, and how to wire them to an ESP32 or an Arduino.</li><li>Lists patents, achievements, skills and a resume for people who are hiring.</li><li>Takes all its texts from one file, which can also be edited in the browser.</li></ul></div>
+</section>
+<section class="part wrap" id="build">
+<div class="side"><h2>Run it</h2></div>
+<div><ol class="steps"><li><div><p>Get the code:</p>
+<pre tabindex="0"><code>git clone https://github.com/NodeNexus/ProjectsByVaishnav.git
+cd ProjectsByVaishnav
+npm install
+npm run dev</code></pre>
+</div></li><li><div>Open the address it prints. To use it for yourself, change <code>public/config.json</code>.</div></li></ol></div>
+</section>
+<section class="part wrap">
+<div class="side"><h2>Tested</h2></div>
+<div><div class="text"><p>The site builds without errors, and the linter finds nothing to complain about.</p></div><pre tabindex="0"><code>npm run build &amp;&amp; npm run lint</code></pre></div>
+</section>
+</main>
+<footer class="end wrap">
+<a class="next" href="../AirQualityMonitor/"><span>Next project</span><b>Air quality monitor</b></a>
+<p class="base"><a href="https://projectsbyvaish.onrender.com">Portfolio</a><a href="../NodeNexus/">All projects</a><a href="https://github.com/NodeNexus">GitHub</a></p>
+</footer>
+<script>if (new URLSearchParams(location.search).has('shot')) document.documentElement.classList.add('shot');</script>
+
+</body>
+</html>
