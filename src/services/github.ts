@@ -3,6 +3,8 @@ export interface GitHubRepo {
   name: string;
   description: string;
   html_url: string;
+  /** The website set for the repository on GitHub. */
+  homepage?: string | null;
   stargazers_count: number;
   forks_count: number;
   language: string;

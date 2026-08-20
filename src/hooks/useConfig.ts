@@ -40,6 +40,8 @@ export interface Config {
   latestTagText?: string;
   /** Repository names shown under Featured Systems, in this order. */
   featuredProjects?: string[];
+  /** Page that lists every project. */
+  allProjects?: string;
   researchProjects?: ResearchProjectConfig[];
 }
 
