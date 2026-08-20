@@ -24,6 +24,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
   const { repo, metadata, coverUrl, galleryUrls, architectureUrl, highlights } = project;
   const title = metadata?.title || repo.name;
   const description = metadata?.description || repo.description || 'No description available.';
+  const website = metadata?.demo || repo.homepage;
 
   return (
     <motion.div 
@@ -54,14 +55,14 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 GitHub <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
-            {metadata?.demo && (
+            {website && (
               <a 
-                href={metadata.demo} 
+                href={website} 
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="bg-[#121317] text-white hover:bg-[#2F3034] rounded-full px-5 py-2 flex items-center gap-1.5 text-[13px] font-[450] transition-colors"
               >
-                Live Demo <ArrowUpRight className="w-3.5 h-3.5" />
+                Project Page <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
           </div>

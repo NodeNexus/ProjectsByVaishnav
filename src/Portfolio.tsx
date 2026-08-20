@@ -352,6 +352,17 @@ export default function Portfolio({ config }: { config: Config }) {
               ))}
             </div>
           )}
+
+          {config.allProjects && (
+            <a
+              href={config.allProjects}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-12 self-center bg-white border border-[rgba(33,34,38,0.06)] hover:bg-[rgba(33,34,38,0.06)] text-[#121317] rounded-full px-8 py-3 flex items-center gap-2 text-[14.5px] font-[450] transition-colors"
+            >
+              See All Projects <ArrowUpRight className="w-4 h-4" />
+            </a>
+          )}
         </div>
       </section>
 

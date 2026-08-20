@@ -9,6 +9,7 @@
   "resume": "/resume.pdf",
   "twitter": "https://twitter.com/",
   "latestTagText": "Working On My Own Custom Fallout Watch",
+  "allProjects": "https://nodenexus.github.io/NodeNexus/",
   "featuredProjects": [
     "PiPilot",
     "Predictive-Machine-Health-Monitoring-for-Early-Failure-Detection-Preventive-Maintenance",
@@ -207,7 +208,7 @@
     },
     "POCKETOS": {
       "title": "PocketOS",
-      "summary": "A modular operating environment for the ESP32-S3 with its own launcher, settings and graphical interface.",
+      "summary": "A small operating system for a self-built handheld: ESP32-S3, a 128 x 128 display and three buttons. The real firmware also runs in the browser.",
       "cover": "/images/covers/pocketos.svg",
       "tech": [
         "C++",
@@ -216,25 +217,25 @@
         "TFT display"
       ],
       "highlights": [
-        "Icon launcher with animated selection on a 128 x 128 display",
-        "Settings persisted in flash, with three themes",
-        "Modular app structure driven by three buttons"
+        "Nine apps, among them four games, weather, photos and a Raspberry Pi monitor",
+        "Wi-Fi set up by phone: scan a code, fill in one page",
+        "Runs unchanged in a simulator, where 52 tests press the buttons and read the screen"
       ]
     },
     "SBETS": {
       "title": "SBETS",
-      "summary": "Expense tracker with a simulated UPI/QR checkout, category budgets and spending analytics.",
+      "summary": "Expense book in the browser. Scan a UPI code before you pay and the amount, shop and category are filled in for you.",
       "cover": "/images/covers/sbets.svg",
       "tech": [
         "JavaScript",
-        "Node.js",
-        "Express",
-        "Chart.js"
+        "HTML",
+        "CSS",
+        "PWA"
       ],
       "highlights": [
-        "Simulated QR / UPI checkout with automatic categorisation",
-        "Category budgets with alerts before overspending",
-        "Monthly trends and searchable transaction history"
+        "Reads UPI codes with the camera, or a payment link you paste",
+        "A budget per category, with a warning before it is used up",
+        "Works offline; everything stays on your own device"
       ]
     },
     "whatnode": {

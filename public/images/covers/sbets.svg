@@ -4,5 +4,5 @@
   <circle cx="610" cy="90" r="9" fill="#4C9BFF" opacity="1"/><circle cx="690" cy="170" r="14" fill="#4C9BFF" opacity="0.8"/><circle cx="560" cy="200" r="7" fill="#4C9BFF" opacity="0.6"/><circle cx="720" cy="60" r="5" fill="#4C9BFF" opacity="0.6"/>
   <rect x="120" y="178" width="56" height="6" rx="3" fill="#4C9BFF"/>
   <text x="120" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="600" fill="#FFFFFF">SBETS</text>
-  <text x="120" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#A9ABB3">JavaScript  ·  Node.js  ·  Express  ·  Chart.js</text>
+  <text x="120" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#A9ABB3">JavaScript  ·  HTML  ·  CSS  ·  PWA</text>
 </svg>
