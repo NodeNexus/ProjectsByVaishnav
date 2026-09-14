@@ -121,7 +121,7 @@ input[type=color] { width: 56px; height: 36px; padding: 3px; border: 1px solid #
 .bolt u { position: absolute; inset: 0 0 0 70%; background: #8f8574; }
 .bolt b { position: absolute; z-index: 1; left: 44%; top: calc(50% - 15px); width: 38%; height: 30px; border-radius: 6px; background: var(--ink); transition: translate .3s; }
 .bolt.open b { translate: -40%; }
-.registers { background: #fff; border-radius: 20px; padding: 24px; }
+.registers { background: #fff; border-radius: 20px; padding: 24px; overflow-x: auto; }
 .registers-sum { font-size: 28px; font-weight: 450; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
 .registers-sum b { font-weight: 600; }
 .registers table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
@@ -283,6 +283,9 @@ pre code { font: inherit; overflow-wrap: normal; }
 .shot .shots img { border-radius: 18px 0 0 18px; margin-left: 32px; width: auto; max-width: none; height: 480px; }
 .shot .shots .tall { display: flex; gap: 20px; padding: 32px; }
 .shot .shots .tall img { height: 576px; margin: 0; border-radius: 22px; }
+.shot .group, .shot [aria-label=Featured], .shot .hero nav { display: none; }
+.shot .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 22px; background: var(--tint); height: 640px; align-content: center; }
+.shot .mosaic img { width: 100%; border-radius: 22px; background: #fff; }
 .shot .gallery .shots { grid-template-columns: 1fr 1fr; gap: 16px; padding: 24px; align-content: center; height: 640px; }
 .shot .gallery .shots figure { display: block; padding: 16px; border-radius: 22px; }
 .shot .gallery .shots figure:nth-child(n + 5) { display: none; }
