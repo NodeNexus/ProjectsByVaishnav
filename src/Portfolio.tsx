@@ -5,11 +5,11 @@ import { BlurText } from './components/BlurText';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectDetails } from './components/ProjectDetails';
 import { useGitHubData } from './hooks/useGitHubData';
-import type { ProjectData } from './services/github';
+import { fallbackProjects, type ProjectData } from './services/github';
 import type { Config } from './hooks/useConfig';
 import { hardwareData, type HardwareDetails } from './data/hardware_details';
 import { HardwareDetailsView } from './components/HardwareDetails';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { ChevronDown, ChevronUp, Menu, Search, X } from 'lucide-react';
 import {
   ArrowUpRight,
   GitHubIcon,
@@ -50,7 +50,9 @@ function AnimatedCounter({ value }: { value: number }) {
 }
 
 export default function Portfolio({ config }: { config: Config }) {
-  const { data, loading } = useGitHubData(config.githubUsername);
+  const { data, loading, error } = useGitHubData(config.githubUsername, config.featuredProjects);
+  const projects = data?.projects ?? fallbackProjects(config.githubUsername, config.featuredProjects ?? []);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
 
@@ -89,7 +91,7 @@ export default function Portfolio({ config }: { config: Config }) {
         stargazers_count: 0,
         forks_count: 0,
         language: "",
-        updated_at: new Date().toISOString(),
+        updated_at: "",
         topics: ["research"],
         default_branch: "main",
         fork: false
@@ -214,6 +216,31 @@ export default function Portfolio({ config }: { config: Config }) {
         </div>
 
         <div className="h-11 w-11 hidden md:block" />
+
+        {/* Phones: the links above are hidden, so offer them in a menu */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(open => !open)}
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          className="md:hidden h-11 w-11 rounded-full bg-white/85 backdrop-blur-md border border-[rgba(33,34,38,0.06)] flex items-center justify-center"
+        >
+          {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+        {menuOpen && (
+          <div className="md:hidden absolute top-14 right-6 left-6 bg-white border border-[rgba(33,34,38,0.12)] rounded-[28px] p-3 flex flex-col shadow-lg">
+            {["Systems", "Hardware", "GitHub", "Research", "Contact"].map((link) => (
+              <a
+                key={link}
+                href={`#${link.toLowerCase()}`}
+                onClick={() => setMenuOpen(false)}
+                className="px-4 py-3 text-[16px] text-[#121317] rounded-full hover:bg-[rgba(33,34,38,0.06)]"
+              >
+                {link}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
 
       {/* Section 1: Hero */}
@@ -284,19 +311,19 @@ export default function Portfolio({ config }: { config: Config }) {
             <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
               <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Repositories</span>
               <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : <AnimatedCounter value={data?.stats.repositories || 0} />}
+                {loading ? '...' : data ? <AnimatedCounter value={data.stats.repositories} /> : '—'}
               </span>
             </div>
             <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
               <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Total Stars</span>
               <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : <AnimatedCounter value={data?.stats.stars || 0} />}
+                {loading ? '...' : data ? <AnimatedCounter value={data.stats.stars} /> : '—'}
               </span>
             </div>
             <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
               <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Systems Built</span>
               <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : <AnimatedCounter value={data?.stats.projectsCompleted || 0} />}
+                {loading ? '...' : data ? <AnimatedCounter value={data.stats.projectsCompleted} /> : '—'}
               </span>
             </div>
           </motion.div>
@@ -336,6 +363,13 @@ export default function Portfolio({ config }: { config: Config }) {
             </p>
           </div>
 
+          {error && (
+            <p className="mb-8 text-[14px] text-[#45474D]">
+              Live GitHub details are unavailable right now. You can still open every project on{' '}
+              <a href={config.githubLink} target="_blank" rel="noopener noreferrer" className="underline">GitHub</a>.
+            </p>
+          )}
+
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[1, 2, 3].map(i => (
@@ -344,7 +378,7 @@ export default function Portfolio({ config }: { config: Config }) {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {data?.projects.map(project => (
+              {projects.map(project => (
                 <ProjectCard
                   key={project.repo.id}
                   project={project}

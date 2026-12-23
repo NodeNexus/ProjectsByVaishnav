@@ -21,6 +21,8 @@ export interface Config {
   resume: string;
   twitter: string;
   latestTagText?: string;
+  /** Repository names shown under Featured Systems, in this order. */
+  featuredProjects?: string[];
   researchProjects?: ResearchProjectConfig[];
 }
 

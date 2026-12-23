@@ -9,6 +9,14 @@
   "resume": "/resume.pdf",
   "twitter": "https://twitter.com/",
   "latestTagText": "Working On My Own Custom Fallout Watch",
+  "featuredProjects": [
+    "PiPilot",
+    "Predictive-Machine-Health-Monitoring-for-Early-Failure-Detection-Preventive-Maintenance",
+    "POCKETOS",
+    "SBETS",
+    "whatnode",
+    "BuckMe"
+  ],
   "researchProjects": [
     {
       "id": 1,

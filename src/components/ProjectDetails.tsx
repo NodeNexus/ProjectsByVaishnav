@@ -44,14 +44,16 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
           </button>
           
           <div className="flex items-center gap-3">
-            <a 
-              href={repo.html_url} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="bg-white/85 backdrop-blur-md border border-[rgba(33,34,38,0.06)] rounded-full px-5 py-2 flex items-center gap-1.5 text-[13px] font-[450] text-[#121317] hover:bg-white transition-colors"
-            >
-              GitHub <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
+            {repo.html_url !== '#' && (
+              <a 
+                href={repo.html_url} 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="bg-white/85 backdrop-blur-md border border-[rgba(33,34,38,0.06)] rounded-full px-5 py-2 flex items-center gap-1.5 text-[13px] font-[450] text-[#121317] hover:bg-white transition-colors"
+              >
+                GitHub <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
             {metadata?.demo && (
               <a 
                 href={metadata.demo} 
@@ -129,7 +131,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
             )}
 
             {/* Readme Section Fallback */}
-            {!galleryUrls.length && !architectureUrl && (
+            {!galleryUrls.length && !architectureUrl && repo.html_url !== '#' && (
               <section className="bg-white border border-[rgba(33,34,38,0.06)] rounded-[36px] p-10 text-center text-[#45474D] font-normal">
                 Detailed specifications and architecture diagrams are available within the repository.
               </section>
