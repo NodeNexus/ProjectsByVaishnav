@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { fetchGitHubData } from '../services/github';
 import type { ProjectData, GitHubStats } from '../services/github';
 
-export function useGitHubData(username?: string) {
+export function useGitHubData(username?: string, featured?: string[]) {
   const [data, setData] = useState<{ projects: ProjectData[], stats: GitHubStats } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export function useGitHubData(username?: string) {
     }
 
     setLoading(true);
-    fetchGitHubData(username)
+    fetchGitHubData(username, featured)
       .then(res => {
         if (mounted) {
           setData(res);
@@ -33,7 +33,7 @@ export function useGitHubData(username?: string) {
     return () => {
       mounted = false;
     };
-  }, [username]);
+  }, [username, featured]);
 
   return { data, loading, error };
 }
