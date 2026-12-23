@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import Hls from 'hls.js';
+import type Hls from 'hls.js';
 
 interface FadingVideoProps {
   src: string | string[];
@@ -66,11 +66,13 @@ export function FadingVideo({ src, className = '', style }: FadingVideoProps) {
       }
     };
 
+    const handlePlaying = () => {
+      if (!destroyed) setIsLoaded(true);
+    };
+
     video.addEventListener('canplay', handleCanPlay);
     video.addEventListener('loadeddata', handleLoadedData);
-    video.addEventListener('playing', () => {
-      if (!destroyed) setIsLoaded(true);
-    });
+    video.addEventListener('playing', handlePlaying);
     video.addEventListener('error', handleError);
 
     // If video is already ready
@@ -85,44 +87,54 @@ export function FadingVideo({ src, className = '', style }: FadingVideoProps) {
       hlsRef.current = null;
     }
 
-    if (currentSrc.endsWith('.m3u8')) {
-      if (Hls.isSupported()) {
-        const hls = new Hls({
-          enableWorker: false,
-          lowLatencyMode: false,
-        });
-        hls.loadSource(currentSrc);
-        hls.attachMedia(video);
-
-        hls.on(Hls.Events.MANIFEST_PARSED, () => {
-          safePlay();
-        });
-
-        hls.on(Hls.Events.ERROR, (_event, data) => {
-          if (data.fatal || data.details === 'manifestLoadError') {
-            console.warn('HLS stream error:', data.type, data.details);
-            hls.destroy();
-            hlsRef.current = null;
-            if (sourceIndex < sources.length - 1) {
-              setSourceIndex(prev => prev + 1);
-            }
-          }
-        });
-
-        hlsRef.current = hls;
-      } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-        video.src = currentSrc;
-        video.load();
-        safePlay();
-      } else {
-        video.src = currentSrc;
-        video.load();
-        safePlay();
-      }
-    } else {
+    const playDirect = () => {
       video.src = currentSrc;
       video.load();
       safePlay();
+    };
+
+    const isHls = currentSrc.endsWith('.m3u8');
+    if (!isHls || video.canPlayType('application/vnd.apple.mpegurl')) {
+      // Plain files, and HLS on browsers that play it natively (Safari, iOS),
+      // never download hls.js at all.
+      playDirect();
+    } else {
+      // hls.js is about half of the bundle, so it is fetched only when a
+      // stream actually needs it.
+      import('hls.js/light')
+        .then(({ default: Hls }) => {
+          if (destroyed) return;
+          if (!Hls.isSupported()) {
+            playDirect();
+            return;
+          }
+          const hls = new Hls({
+            enableWorker: false,
+            lowLatencyMode: false,
+          });
+          hls.loadSource(currentSrc);
+          hls.attachMedia(video);
+
+          hls.on(Hls.Events.MANIFEST_PARSED, () => {
+            safePlay();
+          });
+
+          hls.on(Hls.Events.ERROR, (_event, data) => {
+            if (data.fatal || data.details === 'manifestLoadError') {
+              console.warn('HLS stream error:', data.type, data.details);
+              hls.destroy();
+              hlsRef.current = null;
+              if (sourceIndex < sources.length - 1) {
+                setSourceIndex(prev => prev + 1);
+              }
+            }
+          });
+
+          hlsRef.current = hls;
+        })
+        .catch(() => {
+          if (!destroyed) handleError();
+        });
     }
 
     const handleVisibilityChange = () => {
@@ -136,6 +148,7 @@ export function FadingVideo({ src, className = '', style }: FadingVideoProps) {
       destroyed = true;
       video.removeEventListener('canplay', handleCanPlay);
       video.removeEventListener('loadeddata', handleLoadedData);
+      video.removeEventListener('playing', handlePlaying);
       video.removeEventListener('error', handleError);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (hlsRef.current) {

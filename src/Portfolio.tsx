@@ -247,10 +247,7 @@ export default function Portfolio({ config }: { config: Config }) {
       <section className="min-h-screen overflow-hidden bg-[#F8F9FA] relative flex flex-col justify-between">
         <div className="absolute inset-0 z-0">
           <FadingVideo
-            src={[
-              "https://stream.mux.com/4IMYGcL01xjs7ek5ANO17JC4VQVUTsojZlnw4fXzwSxc.m3u8",
-              "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_024928_1efd0b0d-6c02-45a8-8847-1030900c4f63.mp4"
-            ]}
+            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260324_024928_1efd0b0d-6c02-45a8-8847-1030900c4f63.mp4"
             className="w-full h-full object-cover object-top opacity-70 md:opacity-80"
             style={{ transform: 'scale(1.08)' }}
           />
