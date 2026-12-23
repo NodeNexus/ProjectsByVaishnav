@@ -4,6 +4,7 @@ import { FadingVideo } from './components/FadingVideo';
 import { BlurText } from './components/BlurText';
 import { ProjectCard } from './components/ProjectCard';
 import { ProjectDetails } from './components/ProjectDetails';
+import { About, Credentials } from './components/Profile';
 import { useGitHubData } from './hooks/useGitHubData';
 import { fallbackProjects, type ProjectData } from './services/github';
 import type { Config } from './hooks/useConfig';
@@ -24,34 +25,19 @@ const motionProps = {
   transition: { duration: 0.5, ease: 'easeOut' as const }
 };
 
-// Counter Component for animating numbers
-function AnimatedCounter({ value }: { value: number }) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    let start = 0;
-    const duration = 1200;
-    const increment = value / (duration / 16);
-
-    const timer = setInterval(() => {
-      start += increment;
-      if (start >= value) {
-        setCount(value);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-
-    return () => clearInterval(timer);
-  }, [value]);
-
-  return <span>{count}</span>;
-}
-
 export default function Portfolio({ config }: { config: Config }) {
   const { data, loading, error } = useGitHubData(config.githubUsername, config.featuredProjects);
-  const projects = data?.projects ?? fallbackProjects(config.githubUsername, config.featuredProjects ?? []);
+  const source = data?.projects ?? fallbackProjects(config.githubUsername, config.featuredProjects ?? []);
+  // Hand-written titles, summaries and covers take priority over what GitHub returns.
+  const projects = useMemo(() => source.map(project => {
+    const info = config.projectInfo?.[project.repo.name];
+    return info ? {
+      ...project,
+      coverUrl: info.cover,
+      highlights: info.highlights,
+      metadata: { ...project.metadata, featured: true, title: info.title, description: info.summary, software: info.tech },
+    } : project;
+  }), [source, config.projectInfo]);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const [selectedProject, setSelectedProject] = useState<ProjectData | null>(null);
@@ -141,13 +127,14 @@ export default function Portfolio({ config }: { config: Config }) {
       const params = new URLSearchParams(window.location.search);
       const projName = params.get('project');
       if (projName) {
-        const allProjects = [...data.projects, ...researchProjects];
+        const allProjects = [...projects, ...researchProjects];
         const found = allProjects.find(p => p.repo.name === projName);
         if (found) {
           setSelectedProject(found);
         }
       }
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [loading, data, researchProjects]);
 
   // Prevent scrolling when details view is open
@@ -196,7 +183,7 @@ export default function Portfolio({ config }: { config: Config }) {
 
         <div className="hidden md:flex rounded-full bg-white/85 backdrop-blur-md border border-[rgba(33,34,38,0.06)] p-1.5 items-center gap-1">
           <div className="flex items-center gap-1 px-1">
-            {["Systems", "Hardware", "GitHub", "Research", "Contact"].map((link) => (
+            {["About", "Systems", "Patents", "Hardware", "Contact"].map((link) => (
               <a 
                 key={link} 
                 href={`#${link.toLowerCase()}`} 
@@ -230,7 +217,7 @@ export default function Portfolio({ config }: { config: Config }) {
         </button>
         {menuOpen && (
           <div className="md:hidden absolute top-14 right-6 left-6 bg-white border border-[rgba(33,34,38,0.12)] rounded-[28px] p-3 flex flex-col shadow-lg">
-            {["Systems", "Hardware", "GitHub", "Research", "Contact"].map((link) => (
+            {["About", "Systems", "Patents", "Hardware", "Contact"].map((link) => (
               <a
                 key={link}
                 href={`#${link.toLowerCase()}`}
@@ -257,6 +244,10 @@ export default function Portfolio({ config }: { config: Config }) {
         </div>
 
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center pt-36 pb-16 px-6 text-center max-w-[1200px] mx-auto">
+          {config.availability && (
+            <p className="mb-4 rounded-full bg-[#121317] text-white px-4 py-1.5 text-[13px]">{config.availability}</p>
+          )}
+
           <motion.div
             {...motionProps}
             transition={{ ...motionProps.transition, delay: 0.2 }}
@@ -284,70 +275,46 @@ export default function Portfolio({ config }: { config: Config }) {
             transition={{ ...motionProps.transition, delay: 0.6 }}
             className="flex items-center gap-4 mt-10 flex-wrap justify-center"
           >
-            <a 
-              href="#systems" 
+            <a
+              href={config.resume}
+              target="_blank"
+              rel="noopener noreferrer"
               className="bg-[#121317] text-white hover:bg-[#2F3034] rounded-full px-6 py-2.5 flex items-center gap-2 text-[14.5px] font-[450] transition-colors"
             >
-              Explore Systems <ArrowUpRight className="w-4 h-4" />
+              <ResumeIcon className="w-4 h-4" /> View Resume
             </a>
-            <a 
-              href={config.githubLink} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="bg-white border border-[rgba(33,34,38,0.06)] text-[#121317] hover:bg-[rgba(33,34,38,0.06)] rounded-full px-6 py-2.5 flex items-center gap-2 text-[14.5px] font-[450] transition-colors"
+            <a
+              href="#systems"
+              className="bg-white border border-[rgba(33,34,38,0.06)] text-[#121317] rounded-full px-6 py-2.5 flex items-center gap-2 text-[14.5px] font-[450]"
             >
-              <GitHubIcon className="w-4 h-4" /> View Repositories
+              See Projects <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#contact"
+              className="bg-white border border-[rgba(33,34,38,0.06)] text-[#121317] rounded-full px-6 py-2.5 flex items-center gap-2 text-[14.5px] font-[450]"
+            >
+              <EmailIcon className="w-4 h-4" /> Contact Me
             </a>
           </motion.div>
 
-          {/* Dynamic Hero Statistics */}
+          {/* The numbers a recruiter looks for */}
           <motion.div
             {...motionProps}
             transition={{ ...motionProps.transition, delay: 0.8 }}
-            className="flex gap-4 md:gap-6 mt-16 flex-wrap justify-center"
+            className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5 mt-14 w-full max-w-[920px]"
           >
-            <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
-              <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Repositories</span>
-              <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : data ? <AnimatedCounter value={data.stats.repositories} /> : '—'}
-              </span>
-            </div>
-            <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
-              <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Total Stars</span>
-              <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : data ? <AnimatedCounter value={data.stats.stars} /> : '—'}
-              </span>
-            </div>
-            <div className="bg-white border border-[rgba(33,34,38,0.06)] card-hover p-6 w-[180px] md:w-[210px] rounded-[36px] text-left flex flex-col cursor-default">
-              <span className="text-[12px] text-[#45474D] font-normal tracking-[0.013em] uppercase mb-3">Systems Built</span>
-              <span className="text-4xl md:text-5xl font-sans font-[450] text-[#121317] tracking-tight leading-none">
-                {loading ? '...' : data ? <AnimatedCounter value={data.stats.projectsCompleted} /> : '—'}
-              </span>
-            </div>
+            {config.highlights?.map(item => (
+              <div key={item.label} className="bg-white border border-[rgba(33,34,38,0.06)] p-5 md:p-6 rounded-[28px] text-left">
+                <div className="text-3xl md:text-5xl font-[450] text-[#121317] tracking-tight leading-none">{item.value}</div>
+                <div className="text-[12px] text-[#45474D] mt-3 leading-snug">{item.label}</div>
+              </div>
+            ))}
           </motion.div>
         </div>
 
-        {/* Technology Trust Bar */}
-        <motion.div
-          {...motionProps}
-          transition={{ ...motionProps.transition, delay: 1.0 }}
-          className="relative z-10 flex flex-col items-center gap-6 pb-16 px-6"
-        >
-          <div className="bg-white border border-[rgba(33,34,38,0.06)] rounded-full px-5 py-2 text-[12px] font-medium text-[#45474D] tracking-[0.1em] uppercase">
-            Technologies powering these systems
-          </div>
-          <div className="flex items-center gap-3 md:gap-4 flex-wrap justify-center">
-            {["Python", "C++", "React", "Next.js", "Docker", "Linux", "TensorFlow", "Raspberry Pi"].map(tech => (
-              <span 
-                key={tech} 
-                className="bg-white border border-[rgba(33,34,38,0.06)] text-[#121317] rounded-full px-5 py-2 text-[14px] font-[450] hover:border-[rgba(33,34,38,0.18)] transition-colors cursor-default"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </motion.div>
       </section>
+
+      <About config={config} />
 
       {/* Section: Featured Projects */}
       <section id="systems" className="relative flex flex-col py-[120px] px-6 md:px-16 lg:px-24">
@@ -357,7 +324,7 @@ export default function Portfolio({ config }: { config: Config }) {
               Featured Systems
             </h2>
             <p className="text-[17.5px] text-[#45474D] font-sans font-normal leading-[1.45] max-w-2xl">
-              Every repository represents solving a real engineering problem through thoughtful hardware and software architecture.
+              Six projects across firmware, AI, Android and desktop. Open one for the details.
             </p>
           </div>
 
@@ -387,6 +354,8 @@ export default function Portfolio({ config }: { config: Config }) {
           )}
         </div>
       </section>
+
+      <Credentials config={config} />
 
       {/* Section: Hardware */}
       <section id="hardware" className="relative flex flex-col py-[120px] px-6 md:px-16 lg:px-24 border-t border-[rgba(33,34,38,0.06)]">
@@ -473,39 +442,6 @@ export default function Portfolio({ config }: { config: Config }) {
         </div>
       </section>
 
-      {/* Section: GitHub */}
-      <section id="github" className="min-h-[75vh] overflow-hidden bg-[#F8F9FA] relative flex flex-col items-center justify-center py-[120px] px-6 md:px-16 lg:px-24 text-center border-t border-[rgba(33,34,38,0.06)]">
-        <div className="absolute inset-0 z-0">
-          <FadingVideo
-            src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260405_171521_25968ba2-b594-4b32-aab7-f6b69398a6fa.mp4"
-            className="w-full h-full object-cover object-top opacity-55"
-            style={{ transform: 'scale(1.05)', transformOrigin: 'top center' }}
-          />
-          <div className="absolute inset-0 vignette-overlay" />
-          <div className="absolute inset-0 capabilities-gradient" />
-        </div>
-
-        <div className="relative z-10 flex flex-col items-center max-w-3xl mx-auto">
-          <div className="bg-white border border-[rgba(33,34,38,0.06)] h-20 w-20 rounded-full flex items-center justify-center mb-8 card-hover">
-            <GitHubIcon className="w-10 h-10 text-[#121317]" />
-          </div>
-          <h2 className="font-sans font-[450] text-3xl md:text-5xl lg:text-[42px] leading-[1.04] tracking-[-0.017em] text-[#121317] mb-4">
-            Open Source.
-          </h2>
-          <p className="text-[17.5px] text-[#45474D] font-sans font-normal leading-[1.45] tracking-wide mb-8">
-            Every system is documented, version-controlled, and available for the community. Explore the repositories, fork the hardware designs, and contribute to the code.
-          </p>
-          <a 
-            href={config.githubLink} 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            className="bg-[#121317] text-white hover:bg-[#2F3034] rounded-full px-8 py-3 flex items-center gap-2 text-[14.5px] font-[450] transition-colors"
-          >
-            Explore Repositories <ArrowUpRight className="w-4 h-4" />
-          </a>
-        </div>
-      </section>
-
       {/* Section: Current R&D */}
       <section id="research" className="min-h-screen overflow-hidden bg-[#F8F9FA] relative flex flex-col py-[120px] px-6 md:px-16 lg:px-24 border-t border-[rgba(33,34,38,0.06)]">
         <div className="absolute inset-0 z-0">
@@ -558,7 +494,7 @@ export default function Portfolio({ config }: { config: Config }) {
               Connect
             </h2>
             <p className="text-[17.5px] text-[#45474D] font-sans font-normal leading-[1.45] max-w-2xl">
-              Feel free to reach out for collaborations, discussions on embedded hardware, or engineering consultations.
+              Hiring for an internship or a role in embedded, robotics or AI? Email me and I will get back to you.
             </p>
           </div>
 
@@ -608,7 +544,7 @@ export default function Portfolio({ config }: { config: Config }) {
 
       {/* Footer */}
       <footer className="py-12 border-t border-[rgba(33,34,38,0.06)] text-center text-[13px] text-[#45474D]">
-        <p>© {new Date().getFullYear()} {config.name}. Built with Google Antigravity Design System.</p>
+        <p>© {new Date().getFullYear()} {config.name}.</p>
       </footer>
     </div>
   );

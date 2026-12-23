@@ -10,7 +10,24 @@ export interface ResearchProjectConfig {
   software: string[];
 }
 
+export interface ProjectInfo {
+  title: string;
+  summary: string;
+  cover: string;
+  tech: string[];
+  highlights: string[];
+}
+
 export interface Config {
+  /** Shown above the headline when set, e.g. "Open to summer 2027 internships". */
+  availability?: string;
+  highlights?: { value: string; label: string }[];
+  about?: string;
+  skills?: { group: string; items: string[] }[];
+  timeline?: { when: string; title: string; place: string; detail: string }[];
+  patents?: { kind: string; title: string; detail: string }[];
+  achievements?: string[];
+  projectInfo?: Record<string, ProjectInfo>;
   name: string;
   heroHeadline: string;
   heroSubheadline: string;

@@ -1,7 +1,7 @@
 {
   "name": "Vaishnav Balpande",
-  "heroHeadline": "Engineering Beyond Code.",
-  "heroSubheadline": "Deploying embedded machine learning on custom silicon\n",
+  "heroHeadline": "I build intelligent hardware.",
+  "heroSubheadline": "Embedded systems, robotics and applied AI. B.Tech CSE (AI & ML) student at Ramdeobaba University, Nagpur, graduating 2028.",
   "githubUsername": "NodeNexus",
   "githubLink": "https://github.com/NodeNexus",
   "linkedin": "https://www.linkedin.com/in/vaishnav-balpande-825715338/",
@@ -66,5 +66,206 @@
         "Firebase"
       ]
     }
-  ]
+  ],
+  "availability": "",
+  "highlights": [
+    {
+      "value": "4",
+      "label": "Patents (published, filed, design)"
+    },
+    {
+      "value": "8.37",
+      "label": "CGPA after 5 semesters"
+    },
+    {
+      "value": "5",
+      "label": "Hackathons and contests"
+    },
+    {
+      "value": "6",
+      "label": "Featured projects"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Embedded and IoT",
+      "items": [
+        "C",
+        "C++",
+        "ESP32 / ESP8266",
+        "Arduino",
+        "Raspberry Pi",
+        "FreeRTOS",
+        "SPI / I2C / UART",
+        "LoRa"
+      ]
+    },
+    {
+      "group": "AI and vision",
+      "items": [
+        "Python",
+        "PyTorch",
+        "OpenCV",
+        "scikit-learn",
+        "CrewAI",
+        "LangChain"
+      ]
+    },
+    {
+      "group": "Software",
+      "items": [
+        "JavaScript",
+        "TypeScript",
+        "Kotlin",
+        "Node.js",
+        "MongoDB",
+        "MySQL",
+        "Linux",
+        "Git"
+      ]
+    }
+  ],
+  "about": "I like taking an idea all the way to a working device: the circuit, the firmware, the software around it, and the AI that makes it useful.",
+  "timeline": [
+    {
+      "when": "2024 - 2028",
+      "title": "B.Tech, Computer Science and Engineering (AI & ML)",
+      "place": "Ramdeobaba University, Nagpur",
+      "detail": "CGPA 8.37 / 10 after five semesters."
+    },
+    {
+      "when": "2026",
+      "title": "AI Automation & Intelligent Solutions Internship (virtual)",
+      "place": "IBM SkillsBuild, AICTE, BharatCares",
+      "detail": "Agentic AI, intelligent automation and workflow orchestration."
+    }
+  ],
+  "patents": [
+    {
+      "kind": "Utility · Published",
+      "title": "An Air Cooler",
+      "detail": "Application 202621001788, published February 2026"
+    },
+    {
+      "kind": "Utility · Published",
+      "title": "A Device for Assisting a User Having Colour Vision Deficiency",
+      "detail": ""
+    },
+    {
+      "kind": "Utility · Filed",
+      "title": "A System for Farm Monitoring and Irrigation Control",
+      "detail": "LoRa based, December 2026"
+    },
+    {
+      "kind": "Design patent",
+      "title": "Soap Dispenser",
+      "detail": ""
+    }
+  ],
+  "achievements": [
+    "AMD Developer Hackathon (lablab.ai), 2026",
+    "HackNagpur 2.0, GDG Nagpur",
+    "Byte Quest 24-hour AI hackathon, 2026",
+    "ECOTHON, Team BugBashers",
+    "Geek ICPC 3.0, 2026",
+    "IBM: Intelligent Virtual Agents with watsonx Assistant",
+    "Innoticx hands-on IoT workshop, 2026"
+  ],
+  "projectInfo": {
+    "PiPilot": {
+      "title": "PiPilot",
+      "summary": "Manage a home Raspberry Pi from an Android phone over Tailscale. An AI assistant proposes changes; nothing runs without biometric approval.",
+      "cover": "/images/covers/pipilot.svg",
+      "tech": [
+        "Android",
+        "Raspberry Pi",
+        "Node.js",
+        "Tailscale"
+      ],
+      "highlights": [
+        "In daily use on my own Raspberry Pi since December 2026",
+        "Every change needs a biometric-signed approval on a paired phone",
+        "Live health, services and deployments in one console"
+      ]
+    },
+    "Predictive-Machine-Health-Monitoring-for-Early-Failure-Detection-Preventive-Maintenance": {
+      "title": "Machine Health Monitoring",
+      "summary": "Research prototype that watches machines through thermal video, vibration and sound to catch faults early.",
+      "cover": "/images/covers/machine-health.svg",
+      "tech": [
+        "Python",
+        "Machine Learning",
+        "Thermal",
+        "Vibration",
+        "Audio"
+      ],
+      "highlights": [
+        "Bearing-sound model caught 41 of 42 faulty clips on held-out data (macro-F1 0.88)",
+        "Thermal classifier reached 72.5% accuracy on 51 still images",
+        "A research prototype, not a validated diagnosis product"
+      ]
+    },
+    "POCKETOS": {
+      "title": "PocketOS",
+      "summary": "A modular operating environment for the ESP32-S3 with its own launcher, settings and graphical interface.",
+      "cover": "/images/covers/pocketos.svg",
+      "tech": [
+        "C++",
+        "ESP32-S3",
+        "FreeRTOS",
+        "TFT display"
+      ],
+      "highlights": [
+        "Icon launcher with animated selection on a 128 x 128 display",
+        "Settings persisted in flash, with three themes",
+        "Modular app structure driven by three buttons"
+      ]
+    },
+    "SBETS": {
+      "title": "SBETS",
+      "summary": "Expense tracker with a simulated UPI/QR checkout, category budgets and spending analytics.",
+      "cover": "/images/covers/sbets.svg",
+      "tech": [
+        "JavaScript",
+        "Node.js",
+        "Express",
+        "Chart.js"
+      ],
+      "highlights": [
+        "Simulated QR / UPI checkout with automatic categorisation",
+        "Category budgets with alerts before overspending",
+        "Monthly trends and searchable transaction history"
+      ]
+    },
+    "whatnode": {
+      "title": "WhatNode",
+      "summary": "A fast native desktop client for WhatsApp (unofficial), written in Rust and Slint with no web view.",
+      "cover": "/images/covers/whatnode.svg",
+      "tech": [
+        "Rust",
+        "Slint",
+        "Desktop"
+      ],
+      "highlights": [
+        "Idles at about 15 MB of memory",
+        "No Electron and no telemetry",
+        "Alpha, Windows only for now"
+      ]
+    },
+    "BuckMe": {
+      "title": "BuckMe",
+      "summary": "Android expense logger with budgets, categories, CSV backup and in-app updates.",
+      "cover": "/images/covers/buckme.svg",
+      "tech": [
+        "Kotlin",
+        "Jetpack Compose",
+        "Android"
+      ],
+      "highlights": [
+        "Monthly budgets with a warning at 80%",
+        "CSV export and restore, fingerprint unlock",
+        "Signed releases with checked in-app updates"
+      ]
+    }
+  }
 }

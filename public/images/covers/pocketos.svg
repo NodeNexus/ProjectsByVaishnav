@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="440" fill="#121317"/>
+  <path d="M560 200 L610 90 L690 170 L720 60" fill="none" stroke="#F59E5B" stroke-width="2" opacity=".5"/>
+  <circle cx="610" cy="90" r="9" fill="#F59E5B" opacity="1"/><circle cx="690" cy="170" r="14" fill="#F59E5B" opacity="0.8"/><circle cx="560" cy="200" r="7" fill="#F59E5B" opacity="0.6"/><circle cx="720" cy="60" r="5" fill="#F59E5B" opacity="0.6"/>
+  <rect x="120" y="178" width="56" height="6" rx="3" fill="#F59E5B"/>
+  <text x="120" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="600" fill="#FFFFFF">PocketOS</text>
+  <text x="120" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="22" fill="#A9ABB3">C++  ·  ESP32-S3  ·  FreeRTOS  ·  TFT display</text>
+</svg>
