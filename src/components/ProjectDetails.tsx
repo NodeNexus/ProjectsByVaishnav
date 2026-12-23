@@ -21,7 +21,7 @@ function cleanHardwareText(text: string) {
 }
 
 export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
-  const { repo, metadata, coverUrl, galleryUrls, architectureUrl } = project;
+  const { repo, metadata, coverUrl, galleryUrls, architectureUrl, highlights } = project;
   const title = metadata?.title || repo.name;
   const description = metadata?.description || repo.description || 'No description available.';
 
@@ -70,7 +70,8 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
         {/* Hero Section */}
         <section className="relative h-[65vh] min-h-[460px] flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-16 pt-24 max-w-[1400px] mx-auto w-full">
           <div className="absolute inset-0 z-0 overflow-hidden">
-            {coverUrl ? (
+            {/* Title-card covers would show their text behind the heading, so skip them here */}
+            {coverUrl && !coverUrl.startsWith('/images/covers/') ? (
               <img 
                 src={coverUrl} 
                 className="w-full h-full object-cover opacity-25" 
@@ -102,13 +103,16 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
         <div className="px-6 md:px-16 lg:px-24 max-w-[1400px] mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
           
           <div className="lg:col-span-8 flex flex-col gap-8">
-            {/* Overview */}
-            <section className="bg-white border border-[rgba(33,34,38,0.06)] rounded-[36px] p-8 md:p-10">
-              <h2 className="text-[12px] font-sans text-[#45474D] mb-4 uppercase tracking-[0.1em] font-medium">// System Overview</h2>
-              <p className="text-[15px] text-[#45474D] font-normal leading-relaxed">
-                An engineered solution designed to solve complex challenges through robust hardware and software architecture. Built for performance, reliability, and precision.
-              </p>
-            </section>
+            {highlights && (
+              <section className="bg-white border border-[rgba(33,34,38,0.06)] rounded-[36px] p-8 md:p-10">
+                <h2 className="text-[12px] font-sans text-[#45474D] mb-4 uppercase tracking-[0.1em] font-medium">// Highlights</h2>
+                <ul className="flex flex-col gap-3">
+                  {highlights.map(h => (
+                    <li key={h} className="text-[15px] text-[#45474D] leading-relaxed flex gap-3"><span aria-hidden="true">■</span>{h}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
             {/* Gallery */}
             {galleryUrls.length > 0 && (
@@ -140,6 +144,7 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
 
           {/* Sidebar */}
           <div className="lg:col-span-4 flex flex-col gap-6">
+            {(metadata?.hardware || (hardwareMap as Record<string, string[]>)[repo.name]) && (
             <section className="bg-white border border-[rgba(33,34,38,0.06)] rounded-[36px] p-8">
               <h2 className="text-[12px] font-sans text-[#45474D] mb-4 uppercase tracking-[0.1em] font-medium">// Hardware Used</h2>
               <div className="flex flex-col gap-3">
@@ -151,13 +156,13 @@ export function ProjectDetails({ project, onClose }: ProjectDetailsProps) {
                 )) || <div className="text-[14px] text-[#45474D] italic">Not specified</div>}
               </div>
             </section>
+            )}
 
             <section className="bg-white border border-[rgba(33,34,38,0.06)] rounded-[36px] p-8">
               <h2 className="text-[12px] font-sans text-[#45474D] mb-4 uppercase tracking-[0.1em] font-medium">// Software Stack</h2>
               <div className="flex flex-wrap gap-2">
                 {Array.from(new Set([
                   ...(metadata?.software || repo.topics || []),
-                  ((metadata?.hardware || (hardwareMap as Record<string, string[]>)[repo.name])?.length ? 'Arduino IDE' : 'Antigravity IDE')
                 ])).map(sw => (
                   <span key={sw} className="bg-[#F8F9FC] border border-[rgba(33,34,38,0.06)] rounded-full px-3.5 py-1.5 text-[12px] text-[#121317] font-medium uppercase tracking-wider">
                     {sw}

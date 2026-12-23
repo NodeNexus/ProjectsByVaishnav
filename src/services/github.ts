@@ -32,6 +32,7 @@ export interface ProjectData {
   coverUrl: string | null;
   galleryUrls: string[];
   architectureUrl: string | null;
+  highlights?: string[];
 }
 
 export interface GitHubStats {
