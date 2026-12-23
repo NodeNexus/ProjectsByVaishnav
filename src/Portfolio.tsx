@@ -190,6 +190,7 @@ export default function Portfolio({ config }: { config: Config }) {
           }}
           className="bg-white/85 backdrop-blur-md border border-[rgba(33,34,38,0.06)] h-11 px-6 rounded-full flex items-center justify-center cursor-pointer hover:bg-white transition-colors"
         >
+          <img src="/favicon.svg" alt="" className="w-6 h-6 mr-2.5" />
           <span className="font-sans font-[450] text-[16px] text-[#121317] tracking-tight">{config.name}</span>
         </div>
 
